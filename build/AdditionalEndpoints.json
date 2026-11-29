@@ -1,0 +1,72 @@
+{
+	"variables": [],
+	"info": {
+		"name": "Chess.com API (additional documented endpoints)",
+		"description": "Endpoints that are documented at https://www.chess.com/news/view/published-data-api but are not part of docs/Chess-Postman.json. They use the same Postman v2 layout so New-PublicFunctions.ps1 reads both files the same way.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Player",
+			"item": [
+				{
+					"name": "Player Live Games by Time Control",
+					"request": { "method": "GET", "url": "https://api.chess.com/pub/player/erik/games/live/600/0" }
+				},
+				{
+					"name": "Player Team Matches",
+					"request": { "method": "GET", "url": "https://api.chess.com/pub/player/erik/matches" }
+				}
+			]
+		},
+		{
+			"name": "Club",
+			"item": [
+				{
+					"name": "Club Team Matches",
+					"request": { "method": "GET", "url": "https://api.chess.com/pub/club/pro-chess-league-late-qualifier/matches" }
+				}
+			]
+		},
+		{
+			"name": "Team match",
+			"item": [
+				{
+					"name": "Live Team match information",
+					"request": { "method": "GET", "url": "https://api.chess.com/pub/match/live/5833" }
+				},
+				{
+					"name": "Live Team match board information",
+					"request": { "method": "GET", "url": "https://api.chess.com/pub/match/live/5833/1" }
+				}
+			]
+		},
+		{
+			"name": "Daily Puzzle",
+			"item": [
+				{
+					"name": "Random Daily Puzzle",
+					"request": { "method": "GET", "url": "https://api.chess.com/pub/puzzle/random" }
+				}
+			]
+		},
+		{
+			"name": "Streamers",
+			"item": [
+				{
+					"name": "Streamers",
+					"request": { "method": "GET", "url": "https://api.chess.com/pub/streamers" }
+				}
+			]
+		},
+		{
+			"name": "Leaderboards",
+			"item": [
+				{
+					"name": "Leaderboards",
+					"request": { "method": "GET", "url": "https://api.chess.com/pub/leaderboards" }
+				}
+			]
+		}
+	]
+}
