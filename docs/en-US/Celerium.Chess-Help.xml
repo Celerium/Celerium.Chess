@@ -1,0 +1,4040 @@
+<?xml version="1.0" encoding="utf-8"?>
+<helpItems xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:maml="http://schemas.microsoft.com/maml/2004/10" schema="maml" xmlns="http://msh">
+  <command:command>
+    <command:details>
+      <command:name>Add-ChessBaseUri</command:name>
+      <maml:description>
+        <maml:para>Sets the base URI for the Chess.com API connection</maml:para>
+      </maml:description>
+      <command:verb>Add</command:verb>
+      <command:noun>ChessBaseUri</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Add-ChessBaseUri cmdlet sets the base URI which is used
+to construct the full URI for all API calls
+
+Only the scheme and host are kept, the API paths such as /pub/player
+are added by each function
+
+The default base URI (https://api.chess.com) is set when the module is imported</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Add-ChessBaseUri</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>BaseUri</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>BaseUri</maml:name>
+        <maml:description>
+          <maml:para>Sets the base URI for the Chess.com API connection</maml:para>
+          <maml:para>The base URI must be an absolute https url</maml:para>
+          <maml:para>Example: https://api.chess.com</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-ChessBaseUri -BaseUri 'https://api.chess.com'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The base URI will use https://api.chess.com</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'https://api.chess.com/pub/player/erik' | Add-ChessBaseUri
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The base URI is passed in from the pipeline and only the scheme &amp; host are kept
+https://api.chess.com</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Add-ChessBaseUri.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Add-ChessBaseUri.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Add-ChessUserAgent</command:name>
+      <maml:description>
+        <maml:para>Sets the user agent used for the Chess.com API connection</maml:para>
+      </maml:description>
+      <command:verb>Add</command:verb>
+      <command:noun>ChessUserAgent</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Add-ChessUserAgent cmdlet builds the user agent that is sent with every API call
+
+Chess.com recommends that every application sends a recognizable user agent that
+contains contact information.
+If abnormal or suspicious activity is detected Chess.com
+will try to contact the owner of the application before blocking it
+
+The default user agent is set when the module is imported and does not contain contact information</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Add-ChessUserAgent</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Contact</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Contact</maml:name>
+        <maml:description>
+          <maml:para>Contact information that is added to the user agent such as an email address or a username</maml:para>
+          <maml:para>Example: me@example.com</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-ChessUserAgent -Contact 'me@example.com'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The user agent will be similar to:
+    Celerium.Chess/1.1.0 (PowerShell/7.5.0; Windows; contact: me@example.com)</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-ChessUserAgent
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Resets the user agent to the default without any contact information</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Add-ChessUserAgent.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Add-ChessUserAgent.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Export-ChessModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Exports the Chess.com base URI &amp; contact configuration information to file</maml:para>
+      </maml:description>
+      <command:verb>Export</command:verb>
+      <command:noun>ChessModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Export-ChessModuleSettings cmdlet exports the Chess.com base URI &amp; the
+user agent contact information to a configuration file
+
+The Chess.com published data API does not require authentication so the
+configuration file does not contain any secrets</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Export-ChessModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ChessConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ChessConfigFile</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ChessConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Define the name of the Chess.com configuration file</maml:para>
+          <maml:para>By default the configuration file is named:
+    config.psd1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ChessConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location to store the Chess.com configuration file</maml:para>
+          <maml:para>By default the configuration file is stored in the following location:
+    Windows         : $HOME\Celerium.Chess
+    Linux &amp; macOS   : $HOME/.Celerium.Chess</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Export-ChessModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the base URI is set then exports the values to the
+current user's Chess.com configuration file located at:
+    $HOME\Celerium.Chess\config.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Export-ChessModuleSettings -ChessConfigPath C:\Celerium.Chess -ChessConfigFile MyConfig.psd1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the base URI is set then exports the values to the
+Chess.com configuration file located at:
+    C:\Celerium.Chess\MyConfig.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Export-ChessModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Export-ChessModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessBaseUri</command:name>
+      <maml:description>
+        <maml:para>Shows the Chess.com base URI</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessBaseUri</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessBaseUri cmdlet shows the Chess.com base URI from
+the global variable</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessBaseUri</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessBaseUri
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Shows the Chess.com base URI value defined in the global variable</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Get-ChessBaseUri.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Get-ChessBaseUri.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessClubMembers</command:name>
+      <maml:description>
+        <maml:para>Club Members</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessClubMembers</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessClubMembers cmdlet invokes the GET method of the /pub/club/{ClubId}/members endpoint (Club Members)
+
+Get the members of a club grouped by their activity level (weekly, monthly, all time).</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessClubMembers</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>ClubId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>ClubId</maml:name>
+        <maml:description>
+          <maml:para>The url ID of the club
+This is the last part of the club url, such as pro-chess-league-late-qualifier</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/club/{ClubId}/members</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessClubMembers -ClubId 'pro-chess-league-late-qualifier'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/club/{ClubId}/members endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'pro-chess-league-late-qualifier' | Get-ChessClubMembers
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/club/{ClubId}/members endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Club/Get-ChessClubMembers.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Club/Get-ChessClubMembers.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-club-members</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessClubProfile</command:name>
+      <maml:description>
+        <maml:para>Club Profile</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessClubProfile</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessClubProfile cmdlet invokes the GET method of the /pub/club/{ClubId} endpoint (Club Profile)
+
+Get additional details about a club.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessClubProfile</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>ClubId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>ClubId</maml:name>
+        <maml:description>
+          <maml:para>The url ID of the club
+This is the last part of the club url, such as pro-chess-league-late-qualifier</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/club/{ClubId}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessClubProfile -ClubId 'pro-chess-league-late-qualifier'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/club/{ClubId} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'pro-chess-league-late-qualifier' | Get-ChessClubProfile
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/club/{ClubId} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Club/Get-ChessClubProfile.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Club/Get-ChessClubProfile.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-club-profile</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessClubTeamMatches</command:name>
+      <maml:description>
+        <maml:para>Club Team Matches</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessClubTeamMatches</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessClubTeamMatches cmdlet invokes the GET method of the /pub/club/{ClubId}/matches endpoint (Club Team Matches)
+
+Get the daily and club matches of a club grouped by status (registered, in progress, finished).</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessClubTeamMatches</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>ClubId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>ClubId</maml:name>
+        <maml:description>
+          <maml:para>The url ID of the club
+This is the last part of the club url, such as pro-chess-league-late-qualifier</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/club/{ClubId}/matches</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessClubTeamMatches -ClubId 'pro-chess-league-late-qualifier'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/club/{ClubId}/matches endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'pro-chess-league-late-qualifier' | Get-ChessClubTeamMatches
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/club/{ClubId}/matches endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Club/Get-ChessClubTeamMatches.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Club/Get-ChessClubTeamMatches.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-club-matches</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessCountry</command:name>
+      <maml:description>
+        <maml:para>Country</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessCountry</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessCountry cmdlet invokes the GET method of the /pub/country/{CountryCode} endpoint (Country)
+
+Get additional details about a country.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessCountry</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>CountryCode</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>CountryCode</maml:name>
+        <maml:description>
+          <maml:para>The 2 letter ISO 3166 country code
+The country code is sent to Chess.com in upper case</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/country/{CountryCode}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessCountry -CountryCode 'DE'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/country/{CountryCode} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'DE' | Get-ChessCountry
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/country/{CountryCode} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Country/Get-ChessCountry.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Country/Get-ChessCountry.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-country-profile</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessCountryClubs</command:name>
+      <maml:description>
+        <maml:para>Country Clubs</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessCountryClubs</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessCountryClubs cmdlet invokes the GET method of the /pub/country/{CountryCode}/clubs endpoint (Country Clubs)
+
+Get the urls of the clubs that are in or associated with a country.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessCountryClubs</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>CountryCode</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>CountryCode</maml:name>
+        <maml:description>
+          <maml:para>The 2 letter ISO 3166 country code
+The country code is sent to Chess.com in upper case</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/country/{CountryCode}/clubs</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessCountryClubs -CountryCode 'DE'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/country/{CountryCode}/clubs endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'DE' | Get-ChessCountryClubs
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/country/{CountryCode}/clubs endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Country/Get-ChessCountryClubs.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Country/Get-ChessCountryClubs.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-country-clubs</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessCountryPlayers</command:name>
+      <maml:description>
+        <maml:para>Country Players</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessCountryPlayers</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessCountryPlayers cmdlet invokes the GET method of the /pub/country/{CountryCode}/players endpoint (Country Players)
+
+Get the usernames of the players who identify themselves as being in a country.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessCountryPlayers</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>CountryCode</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>CountryCode</maml:name>
+        <maml:description>
+          <maml:para>The 2 letter ISO 3166 country code
+The country code is sent to Chess.com in upper case</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/country/{CountryCode}/players</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessCountryPlayers -CountryCode 'DE'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/country/{CountryCode}/players endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'DE' | Get-ChessCountryPlayers
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/country/{CountryCode}/players endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Country/Get-ChessCountryPlayers.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Country/Get-ChessCountryPlayers.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-country-players</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessDailyPuzzle</command:name>
+      <maml:description>
+        <maml:para>Daily Puzzle</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessDailyPuzzle</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessDailyPuzzle cmdlet invokes the GET method of the /pub/puzzle endpoint (Daily Puzzle)
+
+Get information about the daily puzzle of Chess.com.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessDailyPuzzle</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/puzzle</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessDailyPuzzle
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/puzzle endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/DailyPuzzle/Get-ChessDailyPuzzle.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/DailyPuzzle/Get-ChessDailyPuzzle.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-daily-puzzle</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessLeaderboards</command:name>
+      <maml:description>
+        <maml:para>Leaderboards</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessLeaderboards</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessLeaderboards cmdlet invokes the GET method of the /pub/leaderboards endpoint (Leaderboards)
+
+Get the top 50 players of daily games, live games, tactics, and lessons.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessLeaderboards</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/leaderboards</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessLeaderboards
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/leaderboards endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Leaderboards/Get-ChessLeaderboards.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Leaderboards/Get-ChessLeaderboards.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-leaderboards</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessLiveTeamMatchBoardInformation</command:name>
+      <maml:description>
+        <maml:para>Live Team match board information</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessLiveTeamMatchBoardInformation</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessLiveTeamMatchBoardInformation cmdlet invokes the GET method of the /pub/match/live/{MatchId}/{Board} endpoint (Live Team match board information)
+
+Get details about a board of a live team match
+Only in-progress or finished games are included, so there may be one or two games</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessLiveTeamMatchBoardInformation</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>MatchId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Board</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Board</maml:name>
+        <maml:description>
+          <maml:para>The board number of the team match</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>MatchId</maml:name>
+        <maml:description>
+          <maml:para>The ID of the team match</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/match/live/{MatchId}/{Board}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessLiveTeamMatchBoardInformation -MatchId 5833 -Board 1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/match/live/{MatchId}/{Board} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/TeamMatch/Get-ChessLiveTeamMatchBoardInformation.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/TeamMatch/Get-ChessLiveTeamMatchBoardInformation.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-matches-live</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessLiveTeamMatchInformation</command:name>
+      <maml:description>
+        <maml:para>Live Team match information</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessLiveTeamMatchInformation</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessLiveTeamMatchInformation cmdlet invokes the GET method of the /pub/match/live/{MatchId} endpoint (Live Team match information)
+
+Get details about a live team match and the players playing that match
+After the match is finished each player has a link to their stats endpoint</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessLiveTeamMatchInformation</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>MatchId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>MatchId</maml:name>
+        <maml:description>
+          <maml:para>The ID of the team match</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/match/live/{MatchId}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessLiveTeamMatchInformation -MatchId 5833
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/match/live/{MatchId} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/TeamMatch/Get-ChessLiveTeamMatchInformation.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/TeamMatch/Get-ChessLiveTeamMatchInformation.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-matches-live</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Gets the saved Chess.com configuration information</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessModuleSettings cmdlet gets the Chess.com base URI &amp; contact information
+stored in the Chess.com configuration file</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ChessConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ChessConfigFile</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>OpenConfigFile</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ChessConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Define the name of the Chess.com configuration file</maml:para>
+          <maml:para>By default the configuration file is named:
+    config.psd1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ChessConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location of the Chess.com configuration file</maml:para>
+          <maml:para>By default the configuration file is stored in the following location:
+    Windows         : $HOME\Celerium.Chess
+    Linux &amp; macOS   : $HOME/.Celerium.Chess</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>OpenConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Opens the configuration file instead of returning its values</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Gets the saved configuration from the default location</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessModuleSettings -ChessConfigPath C:\Celerium.Chess -ChessConfigFile MyConfig.psd1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Gets the saved configuration located at:
+    C:\Celerium.Chess\MyConfig.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Get-ChessModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Get-ChessModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessPlayerClubs</command:name>
+      <maml:description>
+        <maml:para>Player Clubs</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessPlayerClubs</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessPlayerClubs cmdlet invokes the GET method of the /pub/player/{Username}/clubs endpoint (Player Clubs)
+
+Get the clubs a player is a member of, with the joined date and the last activity date.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessPlayerClubs</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Username</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Username</maml:name>
+        <maml:description>
+          <maml:para>The Chess.com username of the player
+The username is not case sensitive, it is sent to Chess.com in lower case</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/player/{Username}/clubs</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessPlayerClubs -Username 'erik'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/player/{Username}/clubs endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'erik' | Get-ChessPlayerClubs
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/player/{Username}/clubs endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerClubs.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerClubs.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-player-clubs</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessPlayerGameArchivePgn</command:name>
+      <maml:description>
+        <maml:para>Player Game Archive PGN</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessPlayerGameArchivePgn</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessPlayerGameArchivePgn cmdlet invokes the GET method of the /pub/player/{Username}/games/{Year}/{Month}/pgn endpoint (Player Game Archive PGN)
+
+Get all of the games a player finished in a month in the standard multi-game PGN format
+The result is text instead of an object</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessPlayerGameArchivePgn</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Username</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Year</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Month</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="2" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Month</maml:name>
+        <maml:description>
+          <maml:para>The month of the archive
+The month is sent to Chess.com with 2 digits</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Username</maml:name>
+        <maml:description>
+          <maml:para>The Chess.com username of the player
+The username is not case sensitive, it is sent to Chess.com in lower case</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Year</maml:name>
+        <maml:description>
+          <maml:para>The 4 digit year of the archive</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/player/{Username}/games/{Year}/{Month}/pgn</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessPlayerGameArchivePgn -Username 'erik' -Year 2014 -Month 1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/player/{Username}/games/{Year}/{Month}/pgn endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'erik' | Get-ChessPlayerGameArchivePgn -Year 2014 -Month 1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/player/{Username}/games/{Year}/{Month}/pgn endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerGameArchivePgn.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerGameArchivePgn.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-games-pgn</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessPlayerGameArchives</command:name>
+      <maml:description>
+        <maml:para>Player Game Archives</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessPlayerGameArchives</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessPlayerGameArchives cmdlet invokes the GET method of the /pub/player/{Username}/games/archives endpoint (Player Game Archives)
+
+Get the list of monthly archives that are available for a player.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessPlayerGameArchives</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Username</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Username</maml:name>
+        <maml:description>
+          <maml:para>The Chess.com username of the player
+The username is not case sensitive, it is sent to Chess.com in lower case</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/player/{Username}/games/archives</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessPlayerGameArchives -Username 'erik'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/player/{Username}/games/archives endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'erik' | Get-ChessPlayerGameArchives
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/player/{Username}/games/archives endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerGameArchives.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerGameArchives.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-games-archive-list</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessPlayerGameMonthlyArchive</command:name>
+      <maml:description>
+        <maml:para>Player Game Monthly Archive</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessPlayerGameMonthlyArchive</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessPlayerGameMonthlyArchive cmdlet invokes the GET method of the /pub/player/{Username}/games/{Year}/{Month} endpoint (Player Game Monthly Archive)
+
+Get the Live and Daily Chess games that a player has finished in a month.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessPlayerGameMonthlyArchive</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Username</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Year</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Month</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="2" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Month</maml:name>
+        <maml:description>
+          <maml:para>The month of the archive
+The month is sent to Chess.com with 2 digits</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Username</maml:name>
+        <maml:description>
+          <maml:para>The Chess.com username of the player
+The username is not case sensitive, it is sent to Chess.com in lower case</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Year</maml:name>
+        <maml:description>
+          <maml:para>The 4 digit year of the archive</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/player/{Username}/games/{Year}/{Month}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessPlayerGameMonthlyArchive -Username 'erik' -Year 2014 -Month 1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/player/{Username}/games/{Year}/{Month} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'erik' | Get-ChessPlayerGameMonthlyArchive -Year 2014 -Month 1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/player/{Username}/games/{Year}/{Month} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerGameMonthlyArchive.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerGameMonthlyArchive.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-games-archive</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessPlayerGames</command:name>
+      <maml:description>
+        <maml:para>Player Games</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessPlayerGames</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessPlayerGames cmdlet invokes the GET method of the /pub/player/{Username}/games endpoint (Player Games)
+
+Get the Daily Chess games that a player is currently playing.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessPlayerGames</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Username</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Username</maml:name>
+        <maml:description>
+          <maml:para>The Chess.com username of the player
+The username is not case sensitive, it is sent to Chess.com in lower case</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/player/{Username}/games</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessPlayerGames -Username 'erik'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/player/{Username}/games endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'erik' | Get-ChessPlayerGames
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/player/{Username}/games endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerGames.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerGames.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-games-current</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessPlayerGamesToMove</command:name>
+      <maml:description>
+        <maml:para>Player Games to Move</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessPlayerGamesToMove</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessPlayerGamesToMove cmdlet invokes the GET method of the /pub/player/{Username}/games/to-move endpoint (Player Games to Move)
+
+Get the Daily Chess games where it is the player's turn to act.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessPlayerGamesToMove</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Username</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Username</maml:name>
+        <maml:description>
+          <maml:para>The Chess.com username of the player
+The username is not case sensitive, it is sent to Chess.com in lower case</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/player/{Username}/games/to-move</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessPlayerGamesToMove -Username 'erik'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/player/{Username}/games/to-move endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'erik' | Get-ChessPlayerGamesToMove
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/player/{Username}/games/to-move endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerGamesToMove.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerGamesToMove.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-games-tomove</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessPlayerLiveGamesByTimeControl</command:name>
+      <maml:description>
+        <maml:para>Player Live Games by Time Control</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessPlayerLiveGamesByTimeControl</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessPlayerLiveGamesByTimeControl cmdlet invokes the GET method of the /pub/player/{Username}/games/live/{BaseTime}/{Increment} endpoint (Player Live Games by Time Control)
+
+Get the Live Chess games that a player has finished for a time control.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessPlayerLiveGamesByTimeControl</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Username</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>BaseTime</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Increment</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>BaseTime</maml:name>
+        <maml:description>
+          <maml:para>The base time of the time control in seconds</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Increment</maml:name>
+        <maml:description>
+          <maml:para>The increment of the time control in seconds
+The default value is 0</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Username</maml:name>
+        <maml:description>
+          <maml:para>The Chess.com username of the player
+The username is not case sensitive, it is sent to Chess.com in lower case</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/player/{Username}/games/live/{BaseTime}/{Increment}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessPlayerLiveGamesByTimeControl -Username 'erik' -BaseTime 600
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/player/{Username}/games/live/{BaseTime}/{Increment} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'erik' | Get-ChessPlayerLiveGamesByTimeControl -BaseTime 600
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/player/{Username}/games/live/{BaseTime}/{Increment} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerLiveGamesByTimeControl.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerLiveGamesByTimeControl.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-games-live</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessPlayerProfile</command:name>
+      <maml:description>
+        <maml:para>Player Profile</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessPlayerProfile</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessPlayerProfile cmdlet invokes the GET method of the /pub/player/{Username} endpoint (Player Profile)
+
+Get additional details about a player.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessPlayerProfile</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Username</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Username</maml:name>
+        <maml:description>
+          <maml:para>The Chess.com username of the player
+The username is not case sensitive, it is sent to Chess.com in lower case</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/player/{Username}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessPlayerProfile -Username 'erik'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/player/{Username} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'erik' | Get-ChessPlayerProfile
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/player/{Username} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerProfile.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerProfile.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-player</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessPlayerStats</command:name>
+      <maml:description>
+        <maml:para>Player Stats</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessPlayerStats</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessPlayerStats cmdlet invokes the GET method of the /pub/player/{Username}/stats endpoint (Player Stats)
+
+Get ratings, win/loss, and other stats about a player's game play, tactics, lessons, and Puzzle Rush score.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessPlayerStats</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Username</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Username</maml:name>
+        <maml:description>
+          <maml:para>The Chess.com username of the player
+The username is not case sensitive, it is sent to Chess.com in lower case</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/player/{Username}/stats</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessPlayerStats -Username 'erik'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/player/{Username}/stats endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'erik' | Get-ChessPlayerStats
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/player/{Username}/stats endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerStats.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerStats.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-player-stats</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessPlayerTeamMatches</command:name>
+      <maml:description>
+        <maml:para>Player Team Matches</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessPlayerTeamMatches</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessPlayerTeamMatches cmdlet invokes the GET method of the /pub/player/{Username}/matches endpoint (Player Team Matches)
+
+Get the team matches a player has attended, is participating in, or is registered for.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessPlayerTeamMatches</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Username</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Username</maml:name>
+        <maml:description>
+          <maml:para>The Chess.com username of the player
+The username is not case sensitive, it is sent to Chess.com in lower case</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/player/{Username}/matches</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessPlayerTeamMatches -Username 'erik'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/player/{Username}/matches endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'erik' | Get-ChessPlayerTeamMatches
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/player/{Username}/matches endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerTeamMatches.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerTeamMatches.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-player-matches</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessPlayerTournaments</command:name>
+      <maml:description>
+        <maml:para>Player Tournaments</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessPlayerTournaments</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessPlayerTournaments cmdlet invokes the GET method of the /pub/player/{Username}/tournaments endpoint (Player Tournaments)
+
+Get the tournaments a player is registered for, is attending, or has attended in the past.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessPlayerTournaments</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Username</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Username</maml:name>
+        <maml:description>
+          <maml:para>The Chess.com username of the player
+The username is not case sensitive, it is sent to Chess.com in lower case</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/player/{Username}/tournaments</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessPlayerTournaments -Username 'erik'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/player/{Username}/tournaments endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'erik' | Get-ChessPlayerTournaments
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/player/{Username}/tournaments endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerTournaments.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessPlayerTournaments.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-player-tournaments</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessPointSystemConfig</command:name>
+      <maml:description>
+        <maml:para>Point System Config</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessPointSystemConfig</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessPointSystemConfig cmdlet invokes the GET method of the /pub/point-system-config endpoint (Point System Config)
+
+Get the point system configuration that is published by Chess.com.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessPointSystemConfig</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/point-system-config</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessPointSystemConfig
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/point-system-config endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/PointSystemConfig/Get-ChessPointSystemConfig.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/PointSystemConfig/Get-ChessPointSystemConfig.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessRandomDailyPuzzle</command:name>
+      <maml:description>
+        <maml:para>Random Daily Puzzle</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessRandomDailyPuzzle</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessRandomDailyPuzzle cmdlet invokes the GET method of the /pub/puzzle/random endpoint (Random Daily Puzzle)
+
+Get information about a randomly picked daily puzzle.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessRandomDailyPuzzle</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/puzzle/random</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessRandomDailyPuzzle
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/puzzle/random endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/DailyPuzzle/Get-ChessRandomDailyPuzzle.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/DailyPuzzle/Get-ChessRandomDailyPuzzle.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-random-daily-puzzle</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessStreamers</command:name>
+      <maml:description>
+        <maml:para>Streamers</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessStreamers</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessStreamers cmdlet invokes the GET method of the /pub/streamers endpoint (Streamers)
+
+Get information about the Chess.com streamers.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessStreamers</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/streamers</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessStreamers
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/streamers endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Streamers/Get-ChessStreamers.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Streamers/Get-ChessStreamers.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-streamers</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessTeamMatchBoardInformation</command:name>
+      <maml:description>
+        <maml:para>Team match board information</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessTeamMatchBoardInformation</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessTeamMatchBoardInformation cmdlet invokes the GET method of the /pub/match/{MatchId}/{Board} endpoint (Team match board information)
+
+Get details about a board of a daily team match
+Only in-progress or finished games are included, so there may be one or two games</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessTeamMatchBoardInformation</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>MatchId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Board</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Board</maml:name>
+        <maml:description>
+          <maml:para>The board number of the team match</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>MatchId</maml:name>
+        <maml:description>
+          <maml:para>The ID of the team match</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/match/{MatchId}/{Board}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessTeamMatchBoardInformation -MatchId 53 -Board 1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/match/{MatchId}/{Board} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/TeamMatch/Get-ChessTeamMatchBoardInformation.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/TeamMatch/Get-ChessTeamMatchBoardInformation.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-match-board</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessTeamMatchInformation</command:name>
+      <maml:description>
+        <maml:para>Team match information</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessTeamMatchInformation</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessTeamMatchInformation cmdlet invokes the GET method of the /pub/match/{MatchId} endpoint (Team match information)
+
+Get details about a daily team match and the players playing that match
+After the match is finished each player has a link to their stats endpoint</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessTeamMatchInformation</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>MatchId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>MatchId</maml:name>
+        <maml:description>
+          <maml:para>The ID of the team match</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/match/{MatchId}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessTeamMatchInformation -MatchId 53
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/match/{MatchId} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/TeamMatch/Get-ChessTeamMatchInformation.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/TeamMatch/Get-ChessTeamMatchInformation.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-match-profile</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessTitledPlayers</command:name>
+      <maml:description>
+        <maml:para>Titled Players</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessTitledPlayers</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessTitledPlayers cmdlet invokes the GET method of the /pub/titled/{Title} endpoint (Titled Players)
+
+Get the usernames of all the players with a chess title.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessTitledPlayers</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Title</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Title</maml:name>
+        <maml:description>
+          <maml:para>The title abbreviation of the players to list
+Allowed values: GM, WGM, IM, WIM, FM, WFM, NM, WNM, CM, WCM</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/titled/{Title}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessTitledPlayers -Title 'GM'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/titled/{Title} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'GM' | Get-ChessTitledPlayers
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/titled/{Title} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessTitledPlayers.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Player/Get-ChessTitledPlayers.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-titled</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessTournamentInformation</command:name>
+      <maml:description>
+        <maml:para>Tournament information</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessTournamentInformation</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessTournamentInformation cmdlet invokes the GET method of the /pub/tournament/{TournamentId} endpoint (Tournament information)
+
+Get details about a daily, live, or arena tournament.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessTournamentInformation</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>TournamentId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>TournamentId</maml:name>
+        <maml:description>
+          <maml:para>The url ID of the tournament
+This is the last part of the tournament url, such as -33rd-chesscom-quick-knockouts-1401-1600</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/tournament/{TournamentId}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessTournamentInformation -TournamentId '-33rd-chesscom-quick-knockouts-1401-1600'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/tournament/{TournamentId} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'-33rd-chesscom-quick-knockouts-1401-1600' | Get-ChessTournamentInformation
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/tournament/{TournamentId} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Tournament/Get-ChessTournamentInformation.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Tournament/Get-ChessTournamentInformation.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-tournament-profile</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessTournamentRoundGroupInformation</command:name>
+      <maml:description>
+        <maml:para>Tournament round group information</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessTournamentRoundGroupInformation</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessTournamentRoundGroupInformation cmdlet invokes the GET method of the /pub/tournament/{TournamentId}/{Round}/{Group} endpoint (Tournament round group information)
+
+Get details about a group of a tournament round, its players, and its games.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessTournamentRoundGroupInformation</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>TournamentId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Round</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Group</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="2" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Group</maml:name>
+        <maml:description>
+          <maml:para>The group of the tournament round</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Round</maml:name>
+        <maml:description>
+          <maml:para>The round of the tournament</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>TournamentId</maml:name>
+        <maml:description>
+          <maml:para>The url ID of the tournament
+This is the last part of the tournament url, such as -33rd-chesscom-quick-knockouts-1401-1600</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/tournament/{TournamentId}/{Round}/{Group}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessTournamentRoundGroupInformation -TournamentId '-33rd-chesscom-quick-knockouts-1401-1600' -Round 1 -Group 1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/tournament/{TournamentId}/{Round}/{Group} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'-33rd-chesscom-quick-knockouts-1401-1600' | Get-ChessTournamentRoundGroupInformation -Round 1 -Group 1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/tournament/{TournamentId}/{Round}/{Group} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Tournament/Get-ChessTournamentRoundGroupInformation.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Tournament/Get-ChessTournamentRoundGroupInformation.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-tournament-round-group</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessTournamentRoundInformation</command:name>
+      <maml:description>
+        <maml:para>Tournament round information</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessTournamentRoundInformation</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessTournamentRoundInformation cmdlet invokes the GET method of the /pub/tournament/{TournamentId}/{Round} endpoint (Tournament round information)
+
+Get details about a round of a tournament.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessTournamentRoundInformation</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>TournamentId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Round</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Round</maml:name>
+        <maml:description>
+          <maml:para>The round of the tournament</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>TournamentId</maml:name>
+        <maml:description>
+          <maml:para>The url ID of the tournament
+This is the last part of the tournament url, such as -33rd-chesscom-quick-knockouts-1401-1600</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /pub/tournament/{TournamentId}/{Round}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessTournamentRoundInformation -TournamentId '-33rd-chesscom-quick-knockouts-1401-1600' -Round 1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /pub/tournament/{TournamentId}/{Round} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'-33rd-chesscom-quick-knockouts-1401-1600' | Get-ChessTournamentRoundInformation -Round 1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sends each value from the pipeline to the /pub/tournament/{TournamentId}/{Round} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Tournament/Get-ChessTournamentRoundInformation.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Tournament/Get-ChessTournamentRoundInformation.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://www.chess.com/news/view/published-data-api#pubapi-endpoint-tournament-round</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-ChessUserAgent</command:name>
+      <maml:description>
+        <maml:para>Shows the Chess.com user agent</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>ChessUserAgent</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-ChessUserAgent cmdlet shows the user agent that is sent with every
+API call from the global variable</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-ChessUserAgent</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-ChessUserAgent
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Shows the user agent value defined in the global variable</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Get-ChessUserAgent.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Get-ChessUserAgent.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Import-ChessModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Imports the Chess.com base URI &amp; contact configuration information to the current session</maml:para>
+      </maml:description>
+      <command:verb>Import</command:verb>
+      <command:noun>ChessModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Import-ChessModuleSettings cmdlet sets the default Chess.com base URI (https://api.chess.com)
+and user agent, then imports the values stored in the Chess.com configuration file
+to the current session
+
+The CHESS_BASE_URI &amp; CHESS_CONTACT environment variables are also supported and
+take precedence over the values stored in the configuration file
+
+This cmdlet runs automatically when the module is imported</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Import-ChessModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ChessConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ChessConfigFile</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ChessConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Define the name of the Chess.com configuration file</maml:para>
+          <maml:para>By default the configuration file is named:
+    config.psd1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ChessConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location of the Chess.com configuration file</maml:para>
+          <maml:para>By default the configuration file is stored in the following location:
+    Windows         : $HOME\Celerium.Chess
+    Linux &amp; macOS   : $HOME/.Celerium.Chess</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Import-ChessModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sets the defaults and imports the configuration file created with Export-ChessModuleSettings
+if it exists</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Import-ChessModuleSettings -ChessConfigPath C:\Celerium.Chess -ChessConfigFile MyConfig.psd1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Sets the defaults and imports the configuration file located at:
+    C:\Celerium.Chess\MyConfig.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Import-ChessModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Import-ChessModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Invoke-ChessRequest</command:name>
+      <maml:description>
+        <maml:para>Makes an API request to Chess.com</maml:para>
+      </maml:description>
+      <command:verb>Invoke</command:verb>
+      <command:noun>ChessRequest</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Invoke-ChessRequest cmdlet invokes an API request to the Chess.com published data API (PubAPI)
+
+This is an internal function that is used by all public functions
+
+The PubAPI is read-only and does not require authentication.
+A recognizable user agent
+should be used, see Add-ChessUserAgent
+
+GET requests are retried when Chess.com answers with a rate limit (429) or a temporary
+server error.
+Any other request is never retried</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Invoke-ChessRequest</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Method</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>ResourceUri</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Headers</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Collections.Hashtable</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Data</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Object</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Object</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Data</maml:name>
+        <maml:description>
+          <maml:para>Optional object to send as the JSON request body</maml:para>
+          <maml:para>A string is sent as is and must already be JSON, any other object is converted to JSON</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Object</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Object</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Headers</maml:name>
+        <maml:description>
+          <maml:para>Hashtable of additional request headers</maml:para>
+          <maml:para>The User-Agent header cannot be overwritten, use Add-ChessUserAgent instead</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Collections.Hashtable</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Collections.Hashtable</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Method</maml:name>
+        <maml:description>
+          <maml:para>Defines the type of API method to use</maml:para>
+          <maml:para>Allowed values:
+'GET', 'POST', 'PUT', 'PATCH', 'DELETE'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>ResourceUri</maml:name>
+        <maml:description>
+          <maml:para>Defines the resource uri (url) path to use when creating the API call</maml:para>
+          <maml:para>The path is appended to the base URI defined by Add-ChessBaseUri</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Invoke-ChessRequest -Method GET -ResourceUri '/pub/player/erik'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Invoke a rest method against the defined resource</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Invoke-ChessRequest -ResourceUri '/pub/player/erik/games/2014/01/pgn'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the PGN text of the games because the response is not JSON</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Invoke-ChessRequest.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Invoke-ChessRequest.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Remove-ChessBaseUri</command:name>
+      <maml:description>
+        <maml:para>Removes the Chess.com base URI global variable</maml:para>
+      </maml:description>
+      <command:verb>Remove</command:verb>
+      <command:noun>ChessBaseUri</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Remove-ChessBaseUri cmdlet removes the Chess.com base URI from
+the global variable
+
+Requests cannot be sent until a base URI is set again with Add-ChessBaseUri</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Remove-ChessBaseUri</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-ChessBaseUri
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Removes the Chess.com base URI value from the global variable</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Remove-ChessBaseUri.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Remove-ChessBaseUri.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Remove-ChessModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Removes the stored Chess.com configuration folder &amp; optionally the module variables</maml:para>
+      </maml:description>
+      <command:verb>Remove</command:verb>
+      <command:noun>ChessModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Remove-ChessModuleSettings cmdlet removes the Chess.com configuration folder
+and all of its files from the local system
+
+Optionally the base URI &amp; user agent variables of the current session
+can be removed as well</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Remove-ChessModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ChessConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>AndVariables</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>AndVariables</maml:name>
+        <maml:description>
+          <maml:para>Also removes the base URI &amp; user agent variables of the current session</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ChessConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location of the Chess.com configuration folder</maml:para>
+          <maml:para>By default the configuration folder is located at:
+    Windows         : $HOME\Celerium.Chess
+    Linux &amp; macOS   : $HOME/.Celerium.Chess</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-ChessModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Removes the Chess.com configuration folder from the default location</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-ChessModuleSettings -AndVariables
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Removes the Chess.com configuration folder from the default location and
+the module variables from the current session</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Remove-ChessModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Remove-ChessModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Remove-ChessUserAgent</command:name>
+      <maml:description>
+        <maml:para>Removes the Chess.com user agent global variables</maml:para>
+      </maml:description>
+      <command:verb>Remove</command:verb>
+      <command:noun>ChessUserAgent</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Remove-ChessUserAgent cmdlet removes the Chess.com user agent &amp; contact
+information from the global variables
+
+Requests are sent with the default PowerShell user agent until Add-ChessUserAgent is run again</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Remove-ChessUserAgent</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-ChessUserAgent
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Removes the Chess.com user agent &amp; contact information from the global variables</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Remove-ChessUserAgent.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Chess/site/Internal/Remove-ChessUserAgent.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+</helpItems>

@@ -1,0 +1,69 @@
+---
+document type: cmdlet
+external help file: Celerium.Chess-Help.xml
+grand_parent: Leaderboards
+HelpUri: https://celerium.github.io/Celerium.Chess/site/Leaderboards/Get-ChessLeaderboards.html
+Locale: en-US
+Module Name: Celerium.Chess
+parent: GET
+PlatyPS schema version: 2024-05-01
+title: Get-ChessLeaderboards
+---
+
+# Get-ChessLeaderboards
+
+## SYNOPSIS
+
+Leaderboards
+
+## SYNTAX
+
+### __AllParameterSets
+
+```
+Get-ChessLeaderboards
+```
+
+## ALIASES
+
+This cmdlet has the following aliases,
+  - None
+
+## DESCRIPTION
+
+The Get-ChessLeaderboards cmdlet invokes the GET method of the /pub/leaderboards endpoint (Leaderboards)
+
+Get the top 50 players of daily games, live games, tactics, and lessons.
+
+## EXAMPLES
+
+### EXAMPLE 1
+
+```powershell
+Get-ChessLeaderboards
+```
+
+Returns the result of the /pub/leaderboards endpoint
+
+## PARAMETERS
+
+### CommonParameters
+
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+## OUTPUTS
+
+## NOTES
+
+Endpoint : GET /pub/leaderboards
+
+
+## RELATED LINKS
+
+- [](https://celerium.github.io/Celerium.Chess/site/Leaderboards/Get-ChessLeaderboards.html)
+- [](https://www.chess.com/news/view/published-data-api#pubapi-leaderboards)
