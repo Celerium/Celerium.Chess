@@ -241,17 +241,13 @@ Describe "Testing the [ $BuildTarget ] version of [ $ModuleName ] with [ $Pester
 
     Context "[ $ModuleName.psd1 ] module import test" {
 
-        It "Module contains only PowerShell files & the Postman collection" {
-            # The collection is stored in the docs folder & copied into the built module
-            $Allowed = switch ($BuildTarget) {
-                'built'     { @('.ps1', '.psm1', '.psd1', '.json') }
-                'notBuilt'  { @('.ps1', '.psm1', '.psd1') }
-            }
-            ($ModuleFiles | Group-Object Extension).Name | ForEach-Object { $_ | Should -BeIn $Allowed }
+        It "Module contains only PowerShell files" {
+            # The API spec stays in the docs folder, the built module does not contain it
+            ($ModuleFiles | Group-Object Extension).Name | ForEach-Object { $_ | Should -BeIn @('.ps1', '.psm1', '.psd1') }
         }
 
-        It "Built module contains the Postman collection" -Skip:($BuildTarget -ne 'built') {
-            @($ModuleFiles | Where-Object { $_.Name -eq 'Chess-Postman.json' }).Count | Should -Be 1
+        It "Built module is self-contained (one psd1 & one psm1)" -Skip:($BuildTarget -ne 'built') {
+            @($ModuleFiles).Count | Should -Be 2
         }
 
         It "Module files exist" {

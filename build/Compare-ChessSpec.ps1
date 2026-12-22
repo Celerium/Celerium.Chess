@@ -26,11 +26,11 @@
     request are used for the function name & category, so a changed name also changes a function name
 
     Added requests that are already listed in build\AdditionalEndpoints.json are reported as well, remove them
-    from that file before New-PublicFunctions.ps1 is run so that the function is not generated twice
+    from that file before New-Command.ps1 is run so that the function is not generated twice
 
     Nothing is changed unless -UpdateLocal is used. With -UpdateLocal the local collection is replaced by the
     online collection & the old local collection is first copied to build\Archive\<date> so nothing is lost.
-    After an update run New-PublicFunctions.ps1 to regenerate the functions
+    After an update run New-Command.ps1 to regenerate the functions
 
     The collections are compared by their content, so a collection that only differs in formatting or
     property order is reported as identical
@@ -368,7 +368,7 @@ if ($UpdateLocal -and -not $Result.Identical) {
         $Result.Updated     = $true
         $Result.ArchivePath = $ArchiveFile
 
-        Write-Verbose 'The local collection was replaced. Run New-PublicFunctions.ps1 to regenerate the functions'
+        Write-Verbose 'The local collection was replaced. Run New-Command.ps1 to regenerate the functions'
 
     }
 

@@ -20,7 +20,7 @@
     module for deployment
 
     The built module (build\<ModuleName>\<Version>) contains the module manifest, a single
-    .psm1 file with every private & public function, & the Chess.com Postman collection (docs/Chess-Postman.json)
+    .psm1 file with every private & public function. The API spec is not part of the built module, the module does not read it at runtime
 
 .PARAMETER ModuleName
     The name of the module to build
@@ -114,14 +114,8 @@ try {
     Update-Metadata -Path $ModulePathBuilt -PropertyName FunctionsToExport -Value @($SourceManifest.FunctionsToExport)
     (Get-Content -Path $ModulePathBuilt -Raw) -replace 'NestedModules = @\(\)', '# NestedModules = @()' | Set-Content -Path $ModulePathBuilt
 
-    # The Chess.com Postman collection (the spec the public functions are generated from) is part of the built module
-    $SpecFile = Get-Item -Path (Join-Path -Path (Join-Path -Path $RootPath -ChildPath 'docs') -ChildPath 'Chess-Postman.json') -ErrorAction SilentlyContinue
-
-    if ($SpecFile) {
-        Copy-Item -Path $SpecFile.FullName -Destination (Split-Path -Path $ModulePathBuilt -Parent) -Force
-        Write-Verbose "Copied the Postman collection [ $($SpecFile.Name) ] to the built module"
-    }
-    else { Write-Warning 'The Postman collection (docs/Chess-Postman.json) was not found, the built module does not include the spec' }
+    # The API spec is not copied into the built module, the module does not read it at runtime
+    # The spec stays in the repository (docs folder) where the build & spec scripts use it
 
 }
 catch {

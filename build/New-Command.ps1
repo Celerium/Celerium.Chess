@@ -2,7 +2,7 @@
 .NOTES
     Copyright 1990-2026 Celerium
 
-    NAME: New-PublicFunctions.ps1
+    NAME: New-Command.ps1
     Type: PowerShell
 
         AUTHOR:  David Schulte
@@ -16,7 +16,7 @@
     Generates the public functions from the Chess.com Postman collection
 
 .DESCRIPTION
-    The New-PublicFunctions.ps1 script reads the Chess.com Postman collection (docs\Chess-Postman.json) and
+    The New-Command.ps1 script reads the Chess.com Postman collection (docs\Chess-Postman.json) and
     the additional documented endpoints (build\AdditionalEndpoints.json) and generates a public
     function for every endpoint
 
@@ -65,12 +65,12 @@
     Base uri of the GitHub pages site which is used for the help .LINK values
 
 .EXAMPLE
-    .\New-PublicFunctions.ps1
+    .\New-Command.ps1
 
     Regenerates every public function, the module manifest entries, & the endpoints.csv file
 
 .EXAMPLE
-    .\New-PublicFunctions.ps1 -WhatIf
+    .\New-Command.ps1 -WhatIf
 
     Shows what would be generated without writing any files
 
@@ -371,7 +371,7 @@ function Find-PathRule {
 
     }
 
-    throw "No path rule matches [ $Path ], add a rule to the PathRules in New-PublicFunctions.ps1"
+    throw "No path rule matches [ $Path ], add a rule to the PathRules in New-Command.ps1"
 }
 
 function Get-SampleValue {

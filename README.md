@@ -205,7 +205,7 @@ The module is built from the files in this repository with the scripts in the [b
 |Install-Prerequisites.ps1   |Installs (or updates to the latest stable version) ModuleBuilder, Pester, Microsoft.PowerShell.PlatyPS, & PSScriptAnalyzer   |
 |Get-ChessSpec.ps1           |Downloads the Chess.com [Postman collection](https://www.chess.com/postman/collection-dev.json) to `docs/Chess-Postman.json` (a changed file is archived to `build/Archive` first)|
 |Compare-ChessSpec.ps1       |Compares `docs/Chess-Postman.json` with the online collection (added, removed, & changed requests), `-UpdateLocal` replaces the local copy|
-|New-PublicFunctions.ps1     |Regenerates every public function, the manifest entries, & `docs/endpoints.csv` from `docs/Chess-Postman.json` & `build/AdditionalEndpoints.json`|
+|New-Command.ps1     |Regenerates every public function, the manifest entries, & `docs/endpoints.csv` from `docs/Chess-Postman.json` & `build/AdditionalEndpoints.json`|
 |Invoke-ModuleBuild.ps1      |Builds the module into `build/Celerium.Chess/<version>` (manifest, a single `.psm1`, & the Postman collection)               |
 |Invoke-PesterTests.ps1      |Runs the Pester tests against the source or built module                                                                     |
 |Invoke-HelpContent.ps1      |Regenerates the GitHub pages documentation in `docs` with Microsoft.PowerShell.PlatyPS                                       |
@@ -219,7 +219,7 @@ The module is built from the files in this repository with the scripts in the [b
 ./build/Invoke-HelpContent.ps1
 ```
 
-Chess.com does not publish an OpenAPI spec, the Postman collection is the spec of this module. To pick up new endpoints run `./build/Compare-ChessSpec.ps1` (or `./build/Get-ChessSpec.ps1`) to download the latest collection (or add a documented endpoint to `build/AdditionalEndpoints.json`), add the path of a new endpoint to the `PathRules` of `build/New-PublicFunctions.ps1`, & run `./build/New-PublicFunctions.ps1`. The generator never deletes a file, functions that are no longer generated are moved to `build/Archive`.
+Chess.com does not publish an OpenAPI spec, the Postman collection is the spec of this module. To pick up new endpoints run `./build/Compare-ChessSpec.ps1` (or `./build/Get-ChessSpec.ps1`) to download the latest collection (or add a documented endpoint to `build/AdditionalEndpoints.json`), add the path of a new endpoint to the `PathRules` of `build/New-Command.ps1`, & run `./build/New-Command.ps1`. The generator never deletes a file, functions that are no longer generated are moved to `build/Archive`.
 
 **Live tests** make real, read-only GET requests to `https://api.chess.com` (at most 15 requests, one at a time). They are excluded unless the `Live` tag is included and are skipped when the `CHESS_USERNAME` environment variable is not set (the [Live API tests](https://github.com/Celerium/Celerium.Chess/blob/main/.github/workflows/live.yml) workflow runs them weekly with the `CHESS_USERNAME` repository variable):
 

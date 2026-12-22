@@ -2,7 +2,7 @@
 	"variables": [],
 	"info": {
 		"name": "Chess.com API (additional documented endpoints)",
-		"description": "Endpoints that are documented at https://www.chess.com/news/view/published-data-api but are not part of docs/Chess-Postman.json. They use the same Postman v2 layout so New-PublicFunctions.ps1 reads both files the same way.",
+		"description": "Endpoints that are documented at https://www.chess.com/news/view/published-data-api but are not part of docs/Chess-Postman.json. They use the same Postman v2 layout so New-Command.ps1 reads both files the same way.",
 		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
 	},
 	"item": [

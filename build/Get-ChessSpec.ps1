@@ -21,14 +21,14 @@
         Chess-Postman.json
 
     Chess.com does not publish an OpenAPI spec. The Postman collection (v2 format) is the spec that
-    New-PublicFunctions.ps1 generates the public functions from. A Postman collection does not have a
+    New-Command.ps1 generates the public functions from. A Postman collection does not have a
     version, so the file name never changes
 
     The script never overwrites a different file without keeping it. When the file already exists & is
     different, the existing file is copied to build\Archive\<date> first. When the existing file is
     identical nothing is changed
 
-    After a download that changed the file run New-PublicFunctions.ps1 to regenerate the functions
+    After a download that changed the file run New-Command.ps1 to regenerate the functions
 
     The JSON text is saved exactly as it was downloaded (UTF-8 without BOM)
 
