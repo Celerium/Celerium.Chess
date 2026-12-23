@@ -21,7 +21,7 @@ Tournament round information
 ### __AllParameterSets
 
 ```
-Get-ChessTournamentRoundInformation [-TournamentId] <string> [-Round] <int>
+Get-ChessTournamentRoundInformation [-TournamentId] <string> [-Round] <int> [<CommonParameters>]
 ```
 
 ## ALIASES

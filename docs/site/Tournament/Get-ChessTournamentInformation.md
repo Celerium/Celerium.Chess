@@ -21,7 +21,7 @@ Tournament information
 ### __AllParameterSets
 
 ```
-Get-ChessTournamentInformation [-TournamentId] <string>
+Get-ChessTournamentInformation [-TournamentId] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

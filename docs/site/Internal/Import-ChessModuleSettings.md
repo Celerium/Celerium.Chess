@@ -22,6 +22,7 @@ Imports the Chess.com base URI & contact configuration information to the curren
 
 ```
 Import-ChessModuleSettings [[-ChessConfigPath] <string>] [[-ChessConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

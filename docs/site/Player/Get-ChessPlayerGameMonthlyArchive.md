@@ -22,6 +22,7 @@ Player Game Monthly Archive
 
 ```
 Get-ChessPlayerGameMonthlyArchive [-Username] <string> [-Year] <int> [-Month] <int>
+ [<CommonParameters>]
 ```
 
 ## ALIASES

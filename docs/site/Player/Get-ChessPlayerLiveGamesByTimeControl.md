@@ -22,6 +22,7 @@ Player Live Games by Time Control
 
 ```
 Get-ChessPlayerLiveGamesByTimeControl [-Username] <string> [-BaseTime] <int> [[-Increment] <int>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

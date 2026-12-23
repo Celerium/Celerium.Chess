@@ -22,7 +22,7 @@ Exports the Chess.com base URI & contact configuration information to file
 
 ```
 Export-ChessModuleSettings [[-ChessConfigPath] <string>] [[-ChessConfigFile] <string>] [-WhatIf]
- [-Confirm]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

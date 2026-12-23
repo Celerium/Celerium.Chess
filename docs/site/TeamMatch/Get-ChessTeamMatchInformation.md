@@ -21,7 +21,7 @@ Team match information
 ### __AllParameterSets
 
 ```
-Get-ChessTeamMatchInformation [-MatchId] <int>
+Get-ChessTeamMatchInformation [-MatchId] <int> [<CommonParameters>]
 ```
 
 ## ALIASES

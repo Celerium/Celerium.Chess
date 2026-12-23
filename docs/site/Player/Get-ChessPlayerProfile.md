@@ -21,7 +21,7 @@ Player Profile
 ### __AllParameterSets
 
 ```
-Get-ChessPlayerProfile [-Username] <string>
+Get-ChessPlayerProfile [-Username] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

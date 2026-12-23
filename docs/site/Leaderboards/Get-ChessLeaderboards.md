@@ -21,7 +21,7 @@ Leaderboards
 ### __AllParameterSets
 
 ```
-Get-ChessLeaderboards
+Get-ChessLeaderboards [<CommonParameters>]
 ```
 
 ## ALIASES

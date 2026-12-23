@@ -21,7 +21,7 @@ Live Team match board information
 ### __AllParameterSets
 
 ```
-Get-ChessLiveTeamMatchBoardInformation [-MatchId] <int> [-Board] <int>
+Get-ChessLiveTeamMatchBoardInformation [-MatchId] <int> [-Board] <int> [<CommonParameters>]
 ```
 
 ## ALIASES

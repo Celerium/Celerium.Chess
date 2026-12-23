@@ -21,7 +21,7 @@ Player Clubs
 ### __AllParameterSets
 
 ```
-Get-ChessPlayerClubs [-Username] <string>
+Get-ChessPlayerClubs [-Username] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

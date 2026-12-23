@@ -22,6 +22,7 @@ Removes the stored Chess.com configuration folder & optionally the module variab
 
 ```
 Remove-ChessModuleSettings [[-ChessConfigPath] <string>] [-AndVariables] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

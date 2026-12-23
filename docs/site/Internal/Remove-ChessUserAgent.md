@@ -21,7 +21,7 @@ Removes the Chess.com user agent global variables
 ### __AllParameterSets
 
 ```
-Remove-ChessUserAgent [-WhatIf] [-Confirm]
+Remove-ChessUserAgent [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Sets the user agent used for the Chess.com API connection
 ### __AllParameterSets
 
 ```
-Add-ChessUserAgent [[-Contact] <string>]
+Add-ChessUserAgent [[-Contact] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

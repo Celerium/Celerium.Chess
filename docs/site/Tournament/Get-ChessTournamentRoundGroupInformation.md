@@ -22,6 +22,7 @@ Tournament round group information
 
 ```
 Get-ChessTournamentRoundGroupInformation [-TournamentId] <string> [-Round] <int> [-Group] <int>
+ [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Country Clubs
 ### __AllParameterSets
 
 ```
-Get-ChessCountryClubs [-CountryCode] <string>
+Get-ChessCountryClubs [-CountryCode] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

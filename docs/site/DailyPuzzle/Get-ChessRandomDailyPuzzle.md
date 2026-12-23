@@ -21,7 +21,7 @@ Random Daily Puzzle
 ### __AllParameterSets
 
 ```
-Get-ChessRandomDailyPuzzle
+Get-ChessRandomDailyPuzzle [<CommonParameters>]
 ```
 
 ## ALIASES

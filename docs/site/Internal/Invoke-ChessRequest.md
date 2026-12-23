@@ -22,7 +22,7 @@ Makes an API request to Chess.com
 
 ```
 Invoke-ChessRequest [[-Method] <string>] [-ResourceUri] <string> [[-Headers] <hashtable>]
- [[-Data] <Object>]
+ [[-Data] <Object>] [<CommonParameters>]
 ```
 
 ## ALIASES

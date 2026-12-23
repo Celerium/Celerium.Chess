@@ -21,7 +21,7 @@ Player Game Archives
 ### __AllParameterSets
 
 ```
-Get-ChessPlayerGameArchives [-Username] <string>
+Get-ChessPlayerGameArchives [-Username] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

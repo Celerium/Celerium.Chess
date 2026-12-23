@@ -21,7 +21,7 @@ Shows the Chess.com base URI
 ### __AllParameterSets
 
 ```
-Get-ChessBaseUri
+Get-ChessBaseUri [<CommonParameters>]
 ```
 
 ## ALIASES

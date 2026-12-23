@@ -21,7 +21,7 @@ Streamers
 ### __AllParameterSets
 
 ```
-Get-ChessStreamers
+Get-ChessStreamers [<CommonParameters>]
 ```
 
 ## ALIASES

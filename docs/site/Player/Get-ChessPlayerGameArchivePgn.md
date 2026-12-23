@@ -21,7 +21,7 @@ Player Game Archive PGN
 ### __AllParameterSets
 
 ```
-Get-ChessPlayerGameArchivePgn [-Username] <string> [-Year] <int> [-Month] <int>
+Get-ChessPlayerGameArchivePgn [-Username] <string> [-Year] <int> [-Month] <int> [<CommonParameters>]
 ```
 
 ## ALIASES

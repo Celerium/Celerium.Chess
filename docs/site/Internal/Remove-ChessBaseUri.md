@@ -21,7 +21,7 @@ Removes the Chess.com base URI global variable
 ### __AllParameterSets
 
 ```
-Remove-ChessBaseUri [-WhatIf] [-Confirm]
+Remove-ChessBaseUri [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

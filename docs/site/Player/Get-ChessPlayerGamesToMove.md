@@ -21,7 +21,7 @@ Player Games to Move
 ### __AllParameterSets
 
 ```
-Get-ChessPlayerGamesToMove [-Username] <string>
+Get-ChessPlayerGamesToMove [-Username] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

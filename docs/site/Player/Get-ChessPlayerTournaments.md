@@ -21,7 +21,7 @@ Player Tournaments
 ### __AllParameterSets
 
 ```
-Get-ChessPlayerTournaments [-Username] <string>
+Get-ChessPlayerTournaments [-Username] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

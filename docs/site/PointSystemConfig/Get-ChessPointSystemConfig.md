@@ -21,7 +21,7 @@ Point System Config
 ### __AllParameterSets
 
 ```
-Get-ChessPointSystemConfig
+Get-ChessPointSystemConfig [<CommonParameters>]
 ```
 
 ## ALIASES

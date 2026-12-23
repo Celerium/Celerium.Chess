@@ -21,7 +21,7 @@ Sets the base URI for the Chess.com API connection
 ### __AllParameterSets
 
 ```
-Add-ChessBaseUri [-BaseUri] <string>
+Add-ChessBaseUri [-BaseUri] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

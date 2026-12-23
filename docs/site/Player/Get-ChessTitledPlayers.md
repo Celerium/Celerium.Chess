@@ -21,7 +21,7 @@ Titled Players
 ### __AllParameterSets
 
 ```
-Get-ChessTitledPlayers [-Title] <string>
+Get-ChessTitledPlayers [-Title] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Club Members
 ### __AllParameterSets
 
 ```
-Get-ChessClubMembers [-ClubId] <string>
+Get-ChessClubMembers [-ClubId] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

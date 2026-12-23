@@ -21,7 +21,7 @@ Country Players
 ### __AllParameterSets
 
 ```
-Get-ChessCountryPlayers [-CountryCode] <string>
+Get-ChessCountryPlayers [-CountryCode] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

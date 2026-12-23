@@ -21,7 +21,7 @@ Player Team Matches
 ### __AllParameterSets
 
 ```
-Get-ChessPlayerTeamMatches [-Username] <string>
+Get-ChessPlayerTeamMatches [-Username] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

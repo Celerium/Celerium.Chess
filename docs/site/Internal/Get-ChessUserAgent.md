@@ -21,7 +21,7 @@ Shows the Chess.com user agent
 ### __AllParameterSets
 
 ```
-Get-ChessUserAgent
+Get-ChessUserAgent [<CommonParameters>]
 ```
 
 ## ALIASES

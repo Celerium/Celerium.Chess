@@ -22,7 +22,7 @@ Gets the saved Chess.com configuration information
 
 ```
 Get-ChessModuleSettings [[-ChessConfigPath] <string>] [[-ChessConfigFile] <string>]
- [-OpenConfigFile]
+ [-OpenConfigFile] [<CommonParameters>]
 ```
 
 ## ALIASES
